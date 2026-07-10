@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+/* ---------- design tokens (ported from the old tokens.css) ---------- */
+@theme {
+  /* surfaces */
+  --color-bg: #0a0d14;
+  --color-surface: #12161f;
+  --color-surface-raised: #1a1f2c;
+  --color-surface-inset: #0e1119;
+  --color-border: #262c3d;
+  --color-border-soft: #1c2130;
+
+  /* text */
+  --color-text: #e8ebf3;
+  --color-text-muted: #939bb5;
+  --color-text-faint: #5a6280;
+
+  /* library accents (structural color-coding) */
+  --color-react-accent: #61dafb;
+  --color-react-accent-dim: #1f4a57;
+  --color-swr-accent: #7c6cf0;
+  --color-swr-accent-dim: #2c2760;
+  --color-swr-accent-text: #b3a9ff;
+  --color-form-accent: #ff4154;
+  --color-form-accent-dim: #4a1620;
+  --color-form-accent-text: #ff8b98;
+  --color-compiler-accent: #34d399;
+  --color-compiler-accent-dim: #123b30;
+  --color-compiler-accent-text: #6ee7b7;
+
+  /* status */
+  --color-good: #4ade80;
+  --color-warn: #fbbf24;
+  --color-bad: #f87171;
+
+  /* type */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+
+  /* radii — override defaults to match the old scale */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* skeleton shimmer (used by the SWR loading rows) */
+  --animate-shimmer: shimmer 1.4s ease infinite;
+  @keyframes shimmer {
+    0% {
+      background-position: 100% 0;
+    }
+    100% {
+      background-position: 0 0;
+    }
+  }
+}
+
+/* ---------- base ---------- */
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  /* inline code snippets used throughout the demo copy */
+  code {
+    font-family: var(--font-mono);
+    background: var(--color-surface-inset);
+    border: 1px solid var(--color-border-soft);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    color: var(--color-text);
+  }
+
+  ::selection {
+    background: var(--color-form-accent);
+    color: var(--color-bg);
+  }
+}

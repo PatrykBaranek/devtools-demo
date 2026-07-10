@@ -1,0 +1,5 @@
+minimumReleaseAgeExclude:
+  - '@tanstack/form-core@1.33.1'
+  - '@tanstack/form-devtools@0.2.30'
+  - '@tanstack/react-form-devtools@0.2.30'
+  - '@tanstack/react-form@1.33.1'
